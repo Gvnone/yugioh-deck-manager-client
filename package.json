@@ -1,0 +1,31 @@
+{
+  "name": "yugioh-client",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "css-loader": "^7.1.4",
+    "dprint": "^0.54.0",
+    "eslint": "^10.2.1",
+    "globals": "^17.5.0",
+    "html-webpack-plugin": "^5.6.7",
+    "mini-css-extract-plugin": "^2.10.2",
+    "sass": "1.78.0",
+    "sass-loader": "^16.0.7",
+    "webpack": "^5.106.2",
+    "webpack-cli": "^7.0.2",
+    "webpack-dev-server": "^5.2.3"
+  },
+  "scripts": {
+    "build": "webpack",
+    "start": "webpack serve",
+    "lint": "eslint",
+    "check": "dprint check",
+    "fmt": "dprint fmt"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.8",
+    "bootswatch": "^5.3.8"
+  }
+}

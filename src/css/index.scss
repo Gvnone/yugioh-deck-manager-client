@@ -1,0 +1,52 @@
+@import "~bootswatch/dist/lumen/variables";
+@import "~bootstrap/scss/bootstrap";
+@import "~bootswatch/dist/lumen/bootswatch";
+
+$brand-accent: #6f42c1;
+$section-padding: 1.5rem;
+
+@mixin panel-card {
+  border: 1px solid rgba($brand-accent, 0.25);
+  border-radius: $border-radius-lg;
+  padding: $section-padding;
+  background-color: $body-bg;
+}
+
+body {
+  display: flex;
+  gap: $spacer;
+  flex-direction: column;
+}
+
+.navbar {
+  border-bottom: 3px solid $brand-accent;
+}
+
+.nav-link {
+  cursor: pointer;
+
+  &.active {
+    color: $brand-accent;
+    font-weight: 600;
+  }
+}
+
+.app-section {
+  @include panel-card;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+#search-results-table {
+  margin-top: $spacer;
+}
+
+@each $name, $color in ("success": $success, "danger": $danger) {
+  .alert-#{$name}-custom {
+    color: color-contrast($color);
+    background-color: $color;
+    border-color: darken($color, 10%);
+  }
+}
