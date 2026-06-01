@@ -1,5 +1,5 @@
 import "./css/index.scss";
-import { addDeck, searchDecks } from "./deck-client.js";
+import { addDeck, API_ORIGIN, searchDecks } from "./deck-client.js";
 
 const searchSection = document.querySelector("#search-section");
 const addSection = document.querySelector("#add-section");
@@ -46,11 +46,20 @@ document.querySelector("#search-decks-form").addEventListener("submit", async e 
 
     for (const deck of decks) {
       const row = document.createElement("tr");
+      const duelistImage = deck.duelistImageUrl
+        ? `${API_ORIGIN}${deck.duelistImageUrl}`
+        : `${API_ORIGIN}/image/404.jpg`;
       row.innerHTML = `
-        <td>${deck.id}</td>
+        <td>#${deck.id}</td>
         <td>${deck.name}</td>
-        <td>${deck.archetype}</td>
-        <td>${deck.duelistName} (#${deck.duelistId})</td>
+        <td><span class="badge rounded-pill text-bg-primary">${deck.archetype}</span></td>
+        <td>
+          <span class="duelist-link">
+            <img src="${duelistImage}" alt="${deck.duelistName}" class="duelist-avatar rounded-circle"
+                 onerror="this.onerror=null;this.src='${API_ORIGIN}/image/404.jpg'">
+            <span>${deck.duelistName}</span>
+          </span>
+        </td>
       `;
       searchResultsBody.append(row);
     }

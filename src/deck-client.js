@@ -1,4 +1,5 @@
-const API_URL = "http://localhost:8080/api/decks";
+export const API_ORIGIN = "http://localhost:8080";
+const API_URL = `${API_ORIGIN}/api/decks`;
 
 export async function searchDecks(query) {
   const response = await fetch(`${API_URL}?query=${encodeURIComponent(query)}`, {

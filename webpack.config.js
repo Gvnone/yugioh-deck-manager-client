@@ -2,6 +2,18 @@ import HtmlWebpackPlugin from "html-webpack-plugin";
 import MiniCssExtractPlugin from "mini-css-extract-plugin";
 import path from "path";
 
+const sassLoaderOptions = {
+  sassOptions: {
+    quietDeps: true,
+    silenceDeprecations: [
+      "import",
+      "global-builtin",
+      "color-functions",
+      "if-function",
+    ],
+  },
+};
+
 const config = {
   devtool: "source-map",
   mode: "development",
@@ -18,7 +30,10 @@ const config = {
         use: [
           MiniCssExtractPlugin.loader,
           "css-loader",
-          "sass-loader",
+          {
+            loader: "sass-loader",
+            options: sassLoaderOptions,
+          },
         ],
       },
       {
@@ -37,6 +52,12 @@ const config = {
     liveReload: true,
     open: true,
     port: 9000,
+    client: {
+      overlay: {
+        errors: true,
+        warnings: false,
+      },
+    },
   },
   output: {
     clean: true,

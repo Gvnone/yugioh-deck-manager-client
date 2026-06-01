@@ -1,12 +1,12 @@
-@import "~bootswatch/dist/lumen/variables";
+@import "~bootswatch/dist/pulse/variables";
 @import "~bootstrap/scss/bootstrap";
-@import "~bootswatch/dist/lumen/bootswatch";
+@import "~bootswatch/dist/pulse/bootswatch";
+@import "~bootstrap-icons/font/bootstrap-icons.css";
 
-$brand-accent: #6f42c1;
 $section-padding: 1.5rem;
 
 @mixin panel-card {
-  border: 1px solid rgba($brand-accent, 0.25);
+  border: 1px solid $border-color;
   border-radius: $border-radius-lg;
   padding: $section-padding;
   background-color: $body-bg;
@@ -14,21 +14,46 @@ $section-padding: 1.5rem;
 
 body {
   display: flex;
-  gap: $spacer;
   flex-direction: column;
+  min-height: 100vh;
 }
 
 .navbar {
-  border-bottom: 3px solid $brand-accent;
+  .navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    margin-right: 1.5rem;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &.active {
+      font-weight: 600;
+    }
+  }
 }
 
-.nav-link {
-  cursor: pointer;
+.duelist-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
 
-  &.active {
-    color: $brand-accent;
-    font-weight: 600;
+  &:hover {
+    text-decoration: underline;
   }
+}
+
+.duelist-avatar {
+  width: 2rem;
+  height: 2rem;
+  object-fit: cover;
+  border: 1px solid var(--bs-border-color);
 }
 
 .app-section {
@@ -47,6 +72,6 @@ body {
   .alert-#{$name}-custom {
     color: color-contrast($color);
     background-color: $color;
-    border-color: darken($color, 10%);
+    border-color: rgba($color, 0.75);
   }
 }

@@ -6,7 +6,7 @@ Week 10 separate client for the [Yu-Gi-Oh deck management backend](../ganduulga)
 
 - npm + webpack + webpack-dev-server (port **9000**)
 - ESLint + dprint
-- Sass (variables, nesting, mixins, `@each` loop) + Bootstrap + Bootswatch (Lumen)
+- Sass (variables, nesting, mixins, `@each` loop) + Bootstrap + Bootswatch (Pulse)
 
 ## Features
 
