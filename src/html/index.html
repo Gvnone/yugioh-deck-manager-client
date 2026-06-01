@@ -15,7 +15,7 @@
           </li>
           <li class="nav-item">
             <a class="nav-link" id="nav-add" href="#"
-            ><i class="bi bi-plus-circle"></i> Add deck</a>
+            ><i class="bi bi-plus-circle"></i> Add</a>
           </li>
         </ul>
       </div>
@@ -50,25 +50,78 @@
       </section>
 
       <section id="add-section" class="app-section" hidden>
-        <h1>Add deck</h1>
+        <h1>Add</h1>
+        <h2 class="h4 mt-2">Add card</h2>
+        <form id="add-card-form" class="row g-3">
+          <div class="col-md-6">
+            <label for="add-name" class="form-label">Card name</label>
+            <input id="add-name" name="name" type="text" class="form-control" required maxlength="50">
+          </div>
+          <div class="col-md-6">
+            <label for="add-artist" class="form-label">Artist</label>
+            <input id="add-artist" name="artist" type="text" class="form-control" maxlength="50">
+          </div>
+          <div class="col-12">
+            <label for="add-image-url" class="form-label">Image URL</label>
+            <input id="add-image-url" name="imageUrl" type="url" class="form-control" maxlength="255">
+          </div>
+          <div class="col-md-4">
+            <label for="add-attack" class="form-label">Attack</label>
+            <input id="add-attack" name="attack" type="number" class="form-control" required min="0" value="0">
+          </div>
+          <div class="col-md-4">
+            <label for="add-defense" class="form-label">Defense</label>
+            <input id="add-defense" name="defense" type="number" class="form-control" required min="0" value="0">
+          </div>
+          <div class="col-md-4">
+            <label for="add-level" class="form-label">Level</label>
+            <input id="add-level" name="level" type="number" class="form-control" required min="0" max="12" value="4">
+          </div>
+          <div class="col-md-6">
+            <label for="add-attribute" class="form-label">Attribute</label>
+            <select id="add-attribute" name="attribute" class="form-select" required>
+              <option value="DARK">Dark</option>
+              <option value="LIGHT">Light</option>
+              <option value="FIRE">Fire</option>
+              <option value="WATER">Water</option>
+              <option value="WIND">Wind</option>
+              <option value="EARTH">Earth</option>
+              <option value="DIVINE">Divine</option>
+              <option value="SPELL">Spell</option>
+              <option value="TRAP">Trap</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label for="add-card-type" class="form-label">Card type</label>
+            <select id="add-card-type" name="cardType" class="form-select" required>
+              <option value="NORMAL">Normal</option>
+              <option value="SPECIAL">Special</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <button type="submit" class="btn btn-primary">Add card</button>
+          </div>
+        </form>
+        <div id="add-card-feedback" class="mt-3" aria-live="polite"></div>
+        <h2 class="h4 mt-4">Add deck</h2>
         <form id="add-deck-form" class="row g-3">
-          <div class="col-md-6">
-            <label for="add-name" class="form-label">Deck name</label>
-            <input id="add-name" name="name" type="text" class="form-control" required maxlength="25">
+          <div class="col-md-5">
+            <label for="add-deck-name" class="form-label">Deck name</label>
+            <input id="add-deck-name" name="name" type="text" class="form-control" required maxlength="25">
           </div>
-          <div class="col-md-6">
-            <label for="add-archetype" class="form-label">Archetype</label>
-            <input id="add-archetype" name="archetype" type="text" class="form-control" required maxlength="25">
+          <div class="col-md-5">
+            <label for="add-deck-archetype" class="form-label">Archetype</label>
+            <input id="add-deck-archetype" name="archetype" type="text" class="form-control" required maxlength="25">
           </div>
-          <div class="col-md-6">
-            <label for="add-duelist-id" class="form-label">Duelist ID</label>
-            <input id="add-duelist-id" name="duelistId" type="number" class="form-control" required min="1">
+          <div class="col-md-2">
+            <label for="add-deck-duelist-id" class="form-label">Duelist ID</label>
+            <input id="add-deck-duelist-id" name="duelistId" type="number" class="form-control" required min="1">
           </div>
           <div class="col-12">
             <button type="submit" class="btn btn-primary">Add deck</button>
           </div>
         </form>
-        <div id="add-feedback" class="mt-3" aria-live="polite"></div>
+        <div id="add-deck-feedback" class="mt-3" aria-live="polite"></div>
       </section>
     </main>
   </body>

@@ -1,5 +1,5 @@
 import "./css/index.scss";
-import { addDeck, API_ORIGIN, searchDecks } from "./deck-client.js";
+import { addCard, addDeck, API_ORIGIN, searchDecks } from "./deck-client.js";
 
 const searchSection = document.querySelector("#search-section");
 const addSection = document.querySelector("#add-section");
@@ -69,25 +69,54 @@ document.querySelector("#search-decks-form").addEventListener("submit", async e 
   }
 });
 
-const addForm = document.querySelector("#add-deck-form");
-const addFeedback = document.querySelector("#add-feedback");
+const addCardForm = document.querySelector("#add-card-form");
+const addCardFeedback = document.querySelector("#add-card-feedback");
+const addDeckForm = document.querySelector("#add-deck-form");
+const addDeckFeedback = document.querySelector("#add-deck-feedback");
 
-addForm.addEventListener("submit", async e => {
+addCardForm.addEventListener("submit", async e => {
   e.preventDefault();
-  addFeedback.textContent = "";
-  addFeedback.className = "mt-3";
+  addCardFeedback.textContent = "";
+  addCardFeedback.className = "mt-3";
 
-  const name = addForm.elements.name.value;
-  const archetype = addForm.elements.archetype.value;
-  const duelistId = addForm.elements.duelistId.value;
+  const card = {
+    name: addCardForm.elements.name.value,
+    attack: Number(addCardForm.elements.attack.value),
+    defense: Number(addCardForm.elements.defense.value),
+    level: Number(addCardForm.elements.level.value),
+    attribute: addCardForm.elements.attribute.value,
+    cardType: addCardForm.elements.cardType.value,
+    artist: addCardForm.elements.artist.value,
+    imageUrl: addCardForm.elements.imageUrl.value,
+  };
 
   try {
-    const deck = await addDeck(name, archetype, duelistId);
-    addFeedback.textContent = `Deck "${deck.name}" was added successfully (id ${deck.id}).`;
-    addFeedback.classList.add("alert", "alert-success-custom", "p-3");
-    addForm.reset();
+    const addedCard = await addCard(card);
+    addCardFeedback.textContent = `Card "${addedCard.name}" was added successfully (id ${addedCard.id}).`;
+    addCardFeedback.classList.add("alert", "alert-success-custom", "p-3");
+    addCardForm.reset();
   } catch (error) {
-    addFeedback.textContent = error.message;
-    addFeedback.classList.add("alert", "alert-danger-custom", "p-3");
+    addCardFeedback.textContent = error.message;
+    addCardFeedback.classList.add("alert", "alert-danger-custom", "p-3");
+  }
+});
+
+addDeckForm.addEventListener("submit", async e => {
+  e.preventDefault();
+  addDeckFeedback.textContent = "";
+  addDeckFeedback.className = "mt-3";
+
+  const name = addDeckForm.elements.name.value;
+  const archetype = addDeckForm.elements.archetype.value;
+  const duelistId = addDeckForm.elements.duelistId.value;
+
+  try {
+    const addedDeck = await addDeck(name, archetype, duelistId);
+    addDeckFeedback.textContent = `Deck "${addedDeck.name}" was added successfully (id ${addedDeck.id}).`;
+    addDeckFeedback.classList.add("alert", "alert-success-custom", "p-3");
+    addDeckForm.reset();
+  } catch (error) {
+    addDeckFeedback.textContent = error.message;
+    addDeckFeedback.classList.add("alert", "alert-danger-custom", "p-3");
   }
 });

@@ -12,7 +12,8 @@ Week 10 separate client for the [Yu-Gi-Oh deck management backend](../ganduulga)
 
 - **SPA** navigation: Search / Add sections on one page (`display: block/none`, no Bootstrap JS)
 - **Search** — `GET /api/decks?query=...` with async/await fetch
-- **Add** — `POST /api/decks/client` with async/await fetch
+- **Add card** — `POST /api/cards/client` with async/await fetch, creating cards that are not otherwise creatable through the REST API
+- **Add deck** — `POST /api/decks/client` with async/await fetch
 
 ## Run
 
