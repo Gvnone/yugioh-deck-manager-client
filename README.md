@@ -1,38 +1,45 @@
-# Yu-Gi-Oh Client
+# Yu-Gi-Oh Deck Manager: client
 
-Week 10 separate client for the [Yu-Gi-Oh deck management backend](../ganduulga).
+A small one-page web app that talks to the REST API of
+[yugioh-deck-manager](https://github.com/Gvnone/yugioh-deck-manager): search decks, add a card, add a deck.
 
-## Stack
+![Search results with the archetype and duelist of each deck](docs/screenshot.png)
 
-- npm + webpack + webpack-dev-server (port **9000**)
-- ESLint + dprint
-- Sass (variables, nesting, mixins, `@each` loop) + Bootstrap + Bootswatch (Pulse)
+## What it does
 
-## Features
+| Page        | API call                   |
+|-------------|----------------------------|
+| Search      | `GET /api/decks?query=...` |
+| Add a card  | `POST /api/cards/client`   |
+| Add a deck  | `POST /api/decks/client`   |
 
-- **SPA** navigation: Search / Add sections on one page (`display: block/none`, no Bootstrap JS)
-- **Search** — `GET /api/decks?query=...` with async/await fetch
-- **Add card** — `POST /api/cards/client` with async/await fetch, creating cards that are not otherwise creatable through the REST API
-- **Add deck** — `POST /api/decks/client` with async/await fetch
+Mistakes from the server are shown on the page, and you also get a clear message when the back end is not running.
 
-## Run
+## Built with
 
-```bash
-# Backend first (port 8080)
-cd ../ganduulga
-docker compose up -d
-./gradlew bootRun
+Plain JavaScript (no framework), webpack 5, Sass, Bootstrap with the Bootswatch theme Pulse, ESLint and dprint.
 
-# Client
-npm install
-npm start
-```
+## Run it
 
-## Scripts
+1. Start [yugioh-deck-manager](https://github.com/Gvnone/yugioh-deck-manager) first, on port 8080.
+2. Then, with Node.js:
 
-| Command | Purpose |
-|---|---|
-| `npm start` | Dev server on http://localhost:9000 |
-| `npm run build` | Production build to `dist/` |
-| `npm run lint` | ESLint |
-| `npm run fmt` | dprint format |
+   ```bash
+   npm install
+   npm start
+   ```
+
+3. Open http://localhost:9000. Use exactly this address, the back end only accepts calls from there.
+
+| Command         | What it does                      |
+|-----------------|-----------------------------------|
+| `npm start`     | development server on port 9000   |
+| `npm run build` | production build in `dist/`       |
+| `npm run lint`  | ESLint                            |
+| `npm run fmt`   | formats the code with dprint      |
+
+The address of the back end is in `src/deck-client.js`.
+
+## About
+
+I built this by myself. It is a fan project: Yu-Gi-Oh! and its characters belong to their owners.
